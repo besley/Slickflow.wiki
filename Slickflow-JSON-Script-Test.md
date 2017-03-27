@@ -1,4 +1,4 @@
-Usually the process is tested each activity step by step, this will cost much time to run the process instance to complete state. There is a json file to prepare activity runner and condition information to make the test job continulally through the whole period.
+Usually the process is tested each activity step by step, this will cost much time to run the process instance to complete state. There is a json file to prepare activity runner and condition information to make the test job continulally through the whole period. The restclient plugin in firefox will be a prefered one.
 
 **1. The sequence workflow pattern test json file:**
 
