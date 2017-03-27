@@ -1,8 +1,9 @@
 Welcome to the Slickflow wiki!
-1. Slickflow Concept
+**1. Slickflow Concept**
+
 The features are implemented mainly reference by the workflow pattern. The sequenece, split/join, sub process and multiple instance are the frequently applied workflow pattern to the customers requirment.
 
-2. Slickflow API
+**2. Slickflow API**
 
 **1) StartProcess()**
 
@@ -11,7 +12,7 @@ Create a new process instance, and initialize the first activity instance with t
 **2) GetNextActivityTree()**
 Get the next steps route, and choose the role/user as performers to continue the process running.
 
-**3) RunProcess()**
+**3) RunProcessApp()**
 Continue to run the process, until the last activity to be executed and the process isntance to be completed.
 
 **4) WithdrawProcess()**
