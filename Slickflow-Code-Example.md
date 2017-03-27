@@ -1,21 +1,15 @@
 Slickflow Engine can be integrated with the business system. The chapter will demonstrate how to use the library.
 
-1. Workflow Service Register
+**1. Workflow Service Register**
 
-    /// <summary>
-    /// workflow service register interface
-    /// </summary>
     public interface IWfServiceRegister
     {
         WfAppRunner WfAppRunner { get; set; }
         void RegisterWfAppRunner(WfAppRunner runner);
     }
 
-2. Binding the Interface
+**2. Binding the Interface**
 
-    /// <summary>
-    /// Product Order Service
-    /// </summary>
     public partial class ProductOrderService : ServiceBase, IProductOrderService, IWfServiceRegister
     {
         #region IWorkflowRegister members
@@ -31,12 +25,12 @@ Slickflow Engine can be integrated with the business system. The chapter will de
         #endregion
     }
 
-3. Register the workflow service
+**3. Register the workflow service**
 
         IWfServiceRegister sr = ProductOrderService as IWfServiceRegister;
         sr.RegisterWfAppRunner(runner);
 
-4. Call the workflow service api
+**4. Call the workflow service api**
 
         var result = new WfExecutedResult();
         var wfService = new WorkflowService();
