@@ -9,10 +9,10 @@ Version:.NETCore 2.1
    Sequence is used to create sequential processes, and nodes are generated sequentially.
 
    ```
-var pmb = ProcessModelBuilder.CreateProcess("BookSeller Process", "BookSeller Process Code");
+var pmb = ProcessModelBuilder.CreateProcess("BookSeller Process", "BookSeller Process Code", "1");
 var process = pmb.Start("Start")
-         .Task("Package Books")
-         .Task("Deliver Books")
+         .Task("Package Books", "PB001")
+         .Task("Deliver Books", "DB001")
          .End("End")
          .Store();
    ```
@@ -26,9 +26,9 @@ The above code creates a simple serial process with four nodes, the start node, 
 ``` 
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("10", "jack")
-             .UseApp( "BS-100", "Delivery-Books", "BS-100-LX")
-             .UseProcess( " BookSellerProcessCode ")
-             .Start( );
+             .UseApp("BS-100", "Delivery-Books", "BS-100-LX")
+             .UseProcess(" BookSellerProcessCode ")
+             .Start();
 ```
     Process Record List:
  ![Sequence Activity Instance](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/sequence-flowchart-record-startup.png)
@@ -37,11 +37,11 @@ var wfResult = wfService.CreateRunner("10", "jack")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("10", "jack")
-        .UseApp( "BS-100", "Delivery-Books", "BS-100-LX")
-        .UseProcess( " BookSellerProcessCode ")
+        .UseApp("BS-100", "Delivery-Books", "BS-100-LX")
+        .UseProcess("BookSellerProcessCode")
         .OnTask(8027) // TaskID
-        .NextStepInt( "20", "Alice")
-        .Run( );
+        .NextStepInt("20", "Alice")
+        .Run();
 ```
     Process Record List:
   ![Sequence Activity Instance After Running](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/sequence-flowchart-record-running.png)
@@ -51,9 +51,9 @@ var wfResult = wfService.CreateRunner("10", "jack")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("20", "Alice")
-           .UseApp( "BS-100", "Delivery-Books", "BS-100-LX")
-           .UseProcess( " BookSellerProcessCode ")
-           .OnTask( 8027) // TaskID
+           .UseApp("BS-100", "Delivery-Books", "BS-100-LX")
+           .UseProcess("BookSellerProcessCode ")
+           .OnTask(8027) // TaskID
            .Withdraw( );
 ```
     Process Record List:
@@ -64,11 +64,11 @@ var wfResult = wfService.CreateRunner("20", "Alice")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("20", "Alice")
-            .UseApp( "BS-100", "Delivery-Books", "BS-100-LX")
-            .UseProcess( " BookSellerProcessCode ")
+            .UseApp("BS-100", "Delivery-Books", "BS-100-LX")
+            .UseProcess("BookSellerProcessCode")
             .PrevStepInt()
-            .OnTask( 8030) // TaskID
-            .SendBack( );
+            .OnTask(8030) // TaskID
+            .SendBack();
 ```
      Process Record List:
  ![Sequence Activity Instance After SendBack](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/sequence-flowchart-record-sendback.png)
@@ -84,19 +84,19 @@ Version:.NET Core 2.1
 ```
 var pmb = ProcessModelBuilder.CreateProcess(" LargeOrderProcess ", " LargeOrderProcessCode ");
 var process = pmb.Start("Start")
-           .Task( "Large Order Received")
-           .AndSplit( " AndSplit ")
+           .Task("Large Order Received", "LOR001")
+           .AndSplit("AndSplit")
            .Parallels(
                () => pmb.Branch (
-                    () => pmb.Task ( "Engineering Review")
+                    () => pmb.Task ("Engineering Review", "ER001")
                   )
                   , ( ) => pmb.Branch (
-                    () => pmb.Task ( "Design Review")
+                    () => pmb.Task ("Design Review", "DR001")
                   )
                 )
-           .AndJoin( " AndJoin ")
-           .Task( "Management Approve")
-           .End( "End")
+           .AndJoin("AndJoin")
+           .Task("Management Approve", "MA001")
+           .End("End")
            .Store();　
 ```
 　　 The above code creates a parallel branching process with two branches, and the branch is AndSplit-AndJoin. The attribute types of the nodes in the graph are set by direct assignment of the code. Examples of flow charts are as follows:
@@ -110,7 +110,7 @@ IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("10", "jack")
            .UseApp("PS-100", "Large-Car-Order", "PS-100-LX")
            .UseProcess("LargeOrderProcessCode")
-           .Start( );
+           .Start();
 ```
  The activity instance record table is as follows:
   ![Parallel Activity Instance After Startup](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/parallel-flowchart-record-startup.png)
@@ -119,11 +119,11 @@ var wfResult = wfService.CreateRunner("10", "jack")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("10", "jack")
-         .UseApp( "PS-100", "Large-Car-Order", "PS-100-LX")
-         .UseProcess( " LargeOrderProcessCode ")
-         .OnTask( 8033)
-         .NextStepInt( "20", "Alice")
-         .Run( );
+         .UseApp("PS-100", "Large-Car-Order", "PS-100-LX")
+         .UseProcess("LargeOrderProcessCode ")
+         .OnTask(8033)
+         .NextStepInt("20", "Alice")
+         .Run();
 ```
      The activity instance record table is as follows:
  ![Parallel Activity Instance After Running](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/parallel-flowchart-record-running.png)
@@ -133,10 +133,10 @@ var wfResult = wfService.CreateRunner("10", "jack")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("10", "Jack")
-         .UseApp( "PS-100", "Large-Car-Order", "PS-100-LX")
-         .UseProcess( " LargeOrderProcessCode ")
-         .OnTask( 8033) // TaskID
-         .Withdraw ( );
+         .UseApp("PS-100", "Large-Car-Order", "PS-100-LX")
+         .UseProcess("LargeOrderProcessCode ")
+         .OnTask(8033) // TaskID
+         .Withdraw();
 ```
 　　 The activity instance record table is as follows:
  ![Parallel Activity Instance After Withdraw](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/parallel-flowchart-record-withdraw.png)
@@ -145,11 +145,11 @@ var wfResult = wfService.CreateRunner("10", "Jack")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("20", "Alice")
-          .UseApp( "PS-100", "Large-Car-Order", "PS-100-LX")
-          .UseProcess( " LargeOrderProcessCode ")
+          .UseApp("PS-100", "Large-Car-Order", "PS-100-LX")
+          .UseProcess("LargeOrderProcessCode ")
           .PrevStepInt()
-          .OnTask( 8038) // TaskID
-          .SendBack( );
+          .OnTask(8038) // TaskID
+          .SendBack();
 ```
  The activity instance record table is as follows:
  ![Parallel Activity Instance After SendBack](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/parallel-flowchart-record-sendback.png)
@@ -164,30 +164,30 @@ Version:.NET CORE 2.1
 ## 1.Create or branch flow charts
        Or branching process is a common decision-making process, which is used to deal with business processing in different decision scenarios, in which each branch can be regarded as a fragment of a serial process.The following is the creation code of the leave process:
 ```
-var pmb = ProcessModelBuilder.CreateProcess(" LeaveRequest ", " LeaveRequestCode ");
+var pmb = ProcessModelBuilder.CreateProcess("LeaveRequest", "LeaveRequestCode", "1");
 var process = pmb.Start("Start")
-         .Task( "Fill Leave Days")
-         .OrSplit( " OrSplit ")
+         .Task("Fill Leave Days", "FLD001")
+         .OrSplit("OrSplit")
          .Parallels(
                   () => pmb.Branch (
                      () => pmb.Task (
-                              VertexBuilder.CreateTask( "CEO Evaluate"),
-                              LinkBuilder.CreateTransition( "days>=3")
-                                 .AddCondition( ConditionTypeEnum.Expression , "Days> =. 3")
+                              VertexBuilder.CreateTask("CEO Evaluate", "CEOE001"),
+                              LinkBuilder.CreateTransition("days>=3")
+                                 .AddCondition(ConditionTypeEnum.Expression, "Days>=3")
                               )
                       )
                  , () => pmb.Branch (
                      () => pmb.Task(
-                              VertexBuilder.CreateTask ( "Manager Evaluate"),
-                              LinkBuilder.CreateTransition ( "days<3")
-                                        .AddCondition( ConditionTypeEnum.Expression , "Days <. 3")
+                              VertexBuilder.CreateTask ("Manager Evaluate", "ME001"),
+                              LinkBuilder.CreateTransition ("days<3")
+                                        .AddCondition(ConditionTypeEnum.Expression , "Days<3")
                               )
                       )
                   )
-          .OrJoin( " OrJoin ")
-          .Task( "the Notify HR")
-          .End( "End")
-          .Store( );
+          .OrJoin("OrJoin")
+          .Task("the Notify HR", "HRN001")
+          .End("End")
+          .Store();
 ```
  The above code creates an OrSplit-OrJoin process with two branches representing the leave process in the actual business process. An example of the completed flow chart is as follows:
  ![Decision Flowchart](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/decision-flowchart.png)
@@ -199,9 +199,9 @@ var process = pmb.Start("Start")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("10", "jack")
-          .UseApp( "DS-100", "Leave-Request", "DS-100-LX")
-          .UseProcess( " LeaveRequestCode ")
-          .Start( );
+          .UseApp("DS-100", "Leave-Request", "DS-100-LX")
+          .UseProcess("LeaveRequestCode")
+          .Start();
 ```
      The activity instance record table is as follows:
   ![Decision Activity Instance After Startup](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/decision-flowchart-record-startup.png)
@@ -211,12 +211,12 @@ var wfResult = wfService.CreateRunner("10", "jack")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("10", "jack")
-      .UseApp( "DS-100", "Leave-Request", "DS-100-LX")
-      .UseProcess( " LeaveRequestCode ")
-      .OnTask( 8017)
-      .IfCondition( "Days", "3")
-      .NextStepInt( "20", "Alice")
-      .Run( );
+      .UseApp("DS-100", "Leave-Request", "DS-100-LX")
+      .UseProcess("LeaveRequestCode")
+      .OnTask(8017)
+      .IfCondition("Days", "3")
+      .NextStepInt("20", "Alice")
+      .Run();
 ```
  The activity instance record table is as follows:
  ![Decison Activity Instance After Running](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/decision-flowchart-record-running.png)
@@ -227,10 +227,10 @@ var wfResult = wfService.CreateRunner("10", "jack")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("10", "Jack")
-         .UseApp( "DS-100", "Leave-Request", "DS-100-LX")
-         .UseProcess( " LeaveRequestCode ")
-         .OnTask( 8017) // TaskID
-         .Withdraw ( );
+         .UseApp("DS-100", "Leave-Request", "DS-100-LX")
+         .UseProcess("LeaveRequestCode ")
+         .OnTask(8017) // TaskID
+         .Withdraw();
 ```
 　　 The activity instance record table is as follows:
  ![Decision Activity Instance After Withdraw](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/decision-flowchart-record-withdraw.png)
@@ -239,11 +239,11 @@ var wfResult = wfService.CreateRunner("10", "Jack")
 ```
 IWorkflowService wfService = new WorkflowService( );
 var wfResult = wfService.CreateRunner("20", "Alice")
-      .UseApp( "DS-100", "Leave-Request", "DS-100-LX")
-      .UseProcess( " LeaveRequestCode ")
+      .UseApp("DS-100", "Leave-Request", "DS-100-LX")
+      .UseProcess("LeaveRequestCode ")
       .PrevStepInt()
-      .OnTask( 8020) // TaskID
-      .SendBack( );
+      .OnTask(8020) // TaskID
+      .SendBack();
 ```
  The activity instance record table is as follows:
  ![Decision Activity Instance After SendBack](https://github.com/besley/besley.github.io/blob/master/Images/slickflow/decision-flowchart-record-sendback.png)
