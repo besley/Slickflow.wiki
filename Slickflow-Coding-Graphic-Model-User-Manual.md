@@ -139,14 +139,19 @@ Parameters: (activityname, activitycode)
 
 Parameters:
 
-```(params Func<ProcessModelBuilder>[] branches)```
+```
+(params Func<ProcessModelBuilder>[] branches)
+```
+
 Description: parameter branches refers to the combination of branch lists. A parallel mode can be composed of multiple branches. Params refers to the keyword of variable parameter list.
 
 **3) Branch()**: branch specific creation method
 
 Parameters:
 
-```(params Func<ProcessModelBuilder>[] nodes)```
+```
+(params Func<ProcessModelBuilder>[] nodes)
+```
 
 Description: parameter nodes refers to the combination of node lists. A branch can be composed of multiple nodes. Params refers to variable parameter list keywords.
 
@@ -408,8 +413,3 @@ The implementation of the code programming modeling tool facilitates users to cr
 
 # Points of Interest
 The beginner is better to read this manual and practice programming on the online editor page. Then you can grasp some functions with a high level adminstration of process diagram management. Finally, you will like to create and update diagram by code. But it depends which style you like to choose. Thanks your suguesstion here.
-
-# History
-01: The almost tutorial for slicklfow.graph project.  2019/12/01
-
-02: Fixed Image Link Lost Issue
