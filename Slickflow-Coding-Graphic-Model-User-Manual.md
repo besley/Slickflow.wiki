@@ -18,15 +18,14 @@ Using the code
 
 ```using Slickflow.Graph;
 using Slickflow.Engine.Common;
-
 //firstly, create a process model builder
 var pmb = ProcessModelBuilder.CreateProcess("BookSellerProcess", "BookSellerProcessCode", "3");
 var process = pmb.Start("Start")
-    .Task("Package Books", "003") //task name, code
-    .Task("Deliver Books", "005") //task name, code
+    .Task("Package Books", "003") 
+    .Task("Deliver Books", "005") 
     .End("End")
-    .Store();```
-
+    .Store();
+```
 
 The screenshot is as follows:
 
@@ -70,14 +69,15 @@ Example command:
 
 ```Pmb.Task(
     VertexBuilder.CreateTask("Task-001", "task001")
-      .SetUrl("http://www.slickflow.com")
+      .SetUrl("www.slickflow.com")
       .AddRole("TestRole")
       .AddAction(
     VertexBuilder.CreateAction(ActionTypeEnum.Event,
             FireTypeEnum.Before,
             "Slickflow.Module.External.OrderSubmitService"
      )
-)```
+)
+```
 1) CreateTask(): create task node
 
 Parameters: (task)  task is an vertex object
@@ -169,7 +169,6 @@ Parameters: (processcode, processversion)
 
 ```using Slickflow.Graph;
 using Slickflow.Engine.Common;
-
 //firstly load a process model builder
 var pmb = ProcessModelBuilder.LoadProcess("BookSellerProcessCode", "3");
 //execute deffrient task operation once together
@@ -180,7 +179,8 @@ pmb.Add("003", ActivityTypeEnum.TaskNode, "zzz", "zzz-code")
    .Exchange("222", "zzz-code")
    .Fork("zzz-code", ActivityTypeEnum.TaskNode, "yyy", "555")
    .Remove("222", true)
-   .Update ();```
+   .Update ();
+```
 
 Note: all update operations such as adding, inserting, exchanging, replacing, branching, editing and deleting graphic node elements can be completed through the chain service interface at one time.
 
@@ -190,8 +190,10 @@ Note: all update operations such as adding, inserting, exchanging, replacing, br
 
 1) Command:
 
-```//add a new task node zzz after task with code 003(Package Books)
-pmb.Add("003", ActivityTypeEnum.TaskNode, "zzz", "zzz-code")```
+```
+//add a new task node zzz after task with code 003(Package Books)
+pmb.Add("003", ActivityTypeEnum.TaskNode, "zzz", "zzz-code")
+```
 
 Parameters: (currentactivitycode, addactivitytype, addactivityname, addactivitycode)
 
@@ -206,7 +208,8 @@ Note: the add() method is to add a new node after the current node, and keep the
 1) Command:
 ```
 //insert a new task node named task004 before task 003(Package Books)
-pmb.Insert("003", ActivityTypeEnum.TaskNode, "task004", "004")```
+pmb.Insert("003", ActivityTypeEnum.TaskNode, "task004", "004")
+```
 
 Parameters: (currentactivitycode, addactivitytype, addactivityname, addactivitycode)
 
@@ -220,8 +223,10 @@ Note: the insert() method is to add a new node in front of the current node, and
 
 1) Command:
 
-```//set task 003(Package Books) property url and name
-pmb.Set("003", (a) => pmb.GetBuilder(a).SetUrl("slickflow.com").SetName("mer-sss-ryxmas"))```
+```
+//set task 003(Package Books) property url and name
+pmb.Set("003", (a) => pmb.GetBuilder(a).SetUrl("slickflow.com").SetName("mer-sss-ryxmas"))
+```
 
 Parameters: (currentactivitycode, vertexbuilder)
 
@@ -237,7 +242,8 @@ Description: according to the code representation of the current node, get the c
 
 ```
 //replace task 004(task004) by the new task named task222
-pmb.Replace("004", ActivityTypeEnum.TaskNode, "task222", "222")```
+pmb.Replace("004", ActivityTypeEnum.TaskNode, "task222", "222")
+```
 
 Parameters: (currentactivitycode, replacedbyactivitytype, replacedbyactivityname, replacedbyactivitycode)
 
@@ -253,7 +259,8 @@ Note: you can replace the current node with a new node. The new node is replaced
 
 ```
 //exchange task 222 to zzz
-pmb.Exchange("222", "zzz-code")```
+pmb.Exchange("222", "zzz-code")
+```
 
 Parameters: (firstactivitycode, secondactivitycode)
 
@@ -269,8 +276,8 @@ Note: in this method, the position of two nodes is changed, and the attributes o
 
 ```
 //fork a new Task 555 from task zzz
-pmb.Fork("zzz-code", ActivityTypeEnum.TaskNode, "yyy", "555")```
-
+pmb.Fork("zzz-code", ActivityTypeEnum.TaskNode, "yyy", "555")
+```
 Parameters: (currentactivitycode, forkactivitytype, forkactivityname, forkactivitycode)
 
 Note: this method is to add a branch path to the current node. If there is no subsequent node in the current node, it is the same as adding an add method.If the current node already has a subsequent node, a new node is added in the adjacent location.
@@ -285,7 +292,8 @@ Note: this method is to add a branch path to the current node. If there is no su
 
 ```
 //remove the task 222, and afterward nodes will be caught up
-pmb.Remove("222", true)```
+pmb.Remove("222", true)
+```
 
 Parameter: (currentactivitycode, iscaughtup)
 
@@ -307,7 +315,8 @@ pmb.Cover("003", "005",
       VertexBuilder.CreateTask("branchTask001", "b001"),
       VertexBuilder.CreateTask("branchTask002", "b002")
    )
-   .Update();```
+   .Update();
+```
 
 2) figure example after command execution:
 
@@ -320,7 +329,8 @@ pmb.Cover("003", "005",
 ```
 //uncover a split/join pattern from canvas
 pmb.Uncover("003", "005")
-   .Update ();```
+   .Update ();
+```
 
 2) figure example after command execution:
 
@@ -333,7 +343,8 @@ pmb.Uncover("003", "005")
 ```
 //connect two task node
 pmb.Connect("003", "005")
-   .Update ();```
+   .Update ();
+```
 2) figure example after command execution:
 
 ![connect two activity](https://github.com/besley/besley.github.io/blob/master/Images/sfgraph/slickflow-graph-connect.png)
@@ -345,7 +356,8 @@ pmb.Connect("003", "005")
 ```
 //disconnect two task node
 pmb.Disconnect("003", "005")
-   .Update ();```
+   .Update ();
+```
 2) figure example after command execution:
 
 ![disconnect two activity](https://github.com/besley/besley.github.io/blob/master/Images/sfgraph/slickflow-graph-disconnect.png)
@@ -355,7 +367,8 @@ pmb.Disconnect("003", "005")
 1) Command:
 
 ```
-pmb.Update();```
+pmb.Update();
+```
 
 Note: the process node and connection data will be XML serialized again, and the data will be saved to the database.
 
